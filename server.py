@@ -77,7 +77,7 @@ class EmergencyServer:
         self.store.save()
         self.log.info("Emergency Server listening on UDP %s:%d and TCP %s:%d",
                       args.host, args.udp_port, args.host, args.tcp_port)
-        self.log.info("Clients on other computers connect with: --server %s", local_ip())
+        self.log.info("Ready to receive Clients From other computers")
         self.log.info("Recovered %d user(s) from %s", len(self.users), self.store.path.name)
         if self.users:
             self.print_users()
