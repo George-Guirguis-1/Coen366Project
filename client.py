@@ -35,11 +35,11 @@ HELP = """Commands:
   update <incident_id> <severity> <title> <description>
   close <incident_id> <reason>
   status <incident_id> <status>    status = SAFE | NEED_HELP | LEFT_AREA
-  attach <incident_id> <file>       discover attachment source
-  download <incident_id> <file>     download attachment using TCP
-  sync                             recover active alerts using TCP
-  alerts                           display locally stored active alerts
-  info                             show this client's state
+  attach <incident_id> <file>       
+  download <incident_id> <file>     
+  sync                            
+  alerts                           
+  info                            
   help
   quit"""
 
@@ -348,7 +348,6 @@ class Client:
             self.log.info("Status rejected: %s", " ".join(reply[2:]) or "no reason given")
 
 
-    #2.9.A Request attachment source (UDP)
     def cmd_attach(self, args):
         if len(args) != 2:
             print("Usage: attach <incident_id> <file>")
@@ -383,7 +382,6 @@ class Client:
         conn.sendall((message + "\n").encode("utf-8"))
         self.log.info("TCP SEND | %s", message)
 
-    #2.9.B Publisher-side transfer. The persisted server metadata is authoritative.
     def on_get_attachment(self, t, conn, addr):
         rq = t[1] if len(t) > 1 else "UNKNOWN"
         incident_id = t[3] if len(t) > 3 else "UNKNOWN"
@@ -402,7 +400,7 @@ class Client:
             if not valid_filename(name) or not valid_name(subscriber):
                 deny("Invalid_Filename_Or_Name")
                 return
-            # No file contents are sent to the central server.
+
             check_rq = self.next_rq()
             try:
                 with socket.create_connection(self.server_tcp, timeout=TCP_TIMEOUT) as check:
@@ -553,7 +551,7 @@ class Client:
                 except OSError as e:
                     self.log.info("Temporary file cleanup failed: %s", e)
 
-    #2.10 Active incident synchronization
+   
     def cmd_sync(self, args):
         if args or not self.registered or self.role not in ("SUBSCRIBER", "BOTH"):
             print("Usage: sync (registered subscribers only)")

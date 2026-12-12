@@ -398,7 +398,7 @@ class EmergencyServer:
 
     #2.6 Updating an existing incident
     def on_update_alert(self, t, addr):
-        # UPDATE_ALERT RQ# Incident_ID Severity Title Description
+
         rq = t[1]
         deny = f"UPDATE_DENIED {rq} "
 
@@ -431,8 +431,7 @@ class EmergencyServer:
 
         self.log.info("%s updated %s, new version %d (%s)", name, incident_id,
                       incident["version"], severity)
-
-        # send ALERT_UPDATE in its own thread so the reply is not delayed
+        
         threading.Thread(target=self.send_update, args=(incident_id,), daemon=True).start()
 
         return f"ALERT_UPDATED {rq} {incident_id} {incident['version']}"
@@ -461,14 +460,14 @@ class EmergencyServer:
 
         for rq, name, addr, msg in messages:
             if severity == "CRITICAL":
-                # same ACK + retransmission as a CRITICAL ALERT (section 2.5)
+               
                 self.send_reliable(rq, name, addr, msg, incident_id, version)
             else:
                 self.send(msg, addr)
 
     #2.7 Closing an incident and ALL_CLEAR
     def on_close_alert(self, t, addr):
-        # CLOSE_ALERT RQ# Incident_ID Reason
+  
         rq = t[1]
         deny = f"CLOSE_DENIED {rq} "
 
@@ -502,7 +501,7 @@ class EmergencyServer:
         return f"ALERT_CLOSED {rq} {incident_id}"
 
     def send_all_clear(self, incident_id):
-        # ALL_CLEAR RQ# Incident_ID Version Message
+      
         with self.store.lock:
             incident = self.incidents[incident_id]
             version = incident["version"]
@@ -526,13 +525,13 @@ class EmergencyServer:
         if len(messages) == 0:
             self.log.info("%s: no matching subscribers for ALL_CLEAR", incident_id)
 
-        # ALL_CLEAR always needs an ALERT_ACK, so always use retransmission (section 2.5)
+     
         for rq, name, addr, msg in messages:
             self.send_reliable(rq, name, addr, msg, incident_id, version)
 
     #2.8 User safety / response status
     def on_status_report(self, t, addr):
-        # STATUS_REPORT RQ# Incident_ID Name Status
+      
         rq = t[1]
         reject = f"STATUS_REJECTED {rq} "
 
@@ -556,7 +555,7 @@ class EmergencyServer:
         if status not in STATUSES:
             return reject + "Invalid_Status"
 
-        # keep only the most recent status for this user and incident
+      
         key = incident_id + "|" + name
         self.store.data["status_reports"][key] = status
         self.store.save()
@@ -630,8 +629,7 @@ class EmergencyServer:
         except OSError as e:
             self.log.info("Sync failed: %s", e)
 
-    # Extension: publisher checks persisted ownership before serving a file.
-    # This avoids a second, potentially inconsistent publisher-side database.
+    
     def on_check_attachment(self, t, conn, addr):
         rq = t[1] if len(t) > 1 else "UNKNOWN"
         reason = "Malformed_Request"
