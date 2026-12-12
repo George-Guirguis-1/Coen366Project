@@ -1,35 +1,10 @@
 # Coen366Project
 
-## Steps to follow to run the servers
+## Contributors
 
-1. On the server computer, run:
-   ```
-   python server.py
-   ```
-2. Note the IP address the server prints.
-3. On each other computer, run:
-   ```
-   python client.py --server <server IP>
-   ```
-4. In the client, register:
-   ```
-   register <name> <role>
-   ```
-   The role is SUBSCRIBER, PUBLISHER or BOTH.
-5. Subscribe to alerts:
-   ```
-   subscribe <location> <category>
-   ```
-   For example: `subscribe HALL FIRE`
-6. To unsubscribe:
-   ```
-   unsubscribe <location> <category>
-   ```
-7. To de-register:
-   ```
-   deregister
-   ```
-8. To exit:
-   ```
-   quit
-   ```
+George Guirguis 40246749
+Zaree Choudhry Hameed 21026488
+John Kaspar 40285931
+Sem Axil Rais 40113325
+Philopater Salama 40229661
+

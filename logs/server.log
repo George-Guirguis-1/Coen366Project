@@ -1,0 +1,4 @@
+2026-12-11 23:35:12 [SERVER] Emergency Server listening on UDP 0.0.0.0:5000 and TCP 0.0.0.0:6000
+2026-12-11 23:35:12 [SERVER] Clients on other computers connect with: --server 192.168.0.26
+2026-12-11 23:35:12 [SERVER] Recovered 0 user(s) from server_state.json
+2026-12-11 23:35:30 [SERVER] Server shutting down
